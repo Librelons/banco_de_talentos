@@ -9,6 +9,10 @@ const categories = [
   'Costureira', 'Cuidador(a)', 'Jardineiro', 'Marceneiro', 'Outro',
 ];
 
+// Galeria de fotos de trabalhos
+const workBucket = 'work-photos';
+const maxWorkPhotos = 6; // precisa bater com o limite do trigger no SQL
+
 SupabaseClient get supa => Supabase.instance.client;
 
 String _digits(String phone) {

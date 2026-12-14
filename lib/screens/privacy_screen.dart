@@ -19,6 +19,15 @@ class PrivacyScreen extends StatelessWidget {
     );
     if (ok != true) return;
     try {
+      // As fotos ficam no Storage (não somem sozinhas junto com a conta):
+      // apaga a pasta do usuário antes de excluir a conta.
+      final uid = supa.auth.currentUser!.id;
+      final files = await supa.storage.from(workBucket).list(path: uid);
+      if (files.isNotEmpty) {
+        await supa.storage
+            .from(workBucket)
+            .remove(files.map((f) => '$uid/${f.name}').toList());
+      }
       await supa.rpc('delete_my_account');
       await supa.auth.signOut();
     } catch (_) {
@@ -35,9 +44,9 @@ class PrivacyScreen extends StatelessWidget {
     return ListView(padding: const EdgeInsets.all(16), children: [
       Text('Privacidade e seus dados', style: Theme.of(context).textTheme.headlineSmall),
       gap,
-      const Text('O que guardamos: nome, celular, serviço, bairro e a descrição que você escrever. Nada além disso.'),
+      const Text('O que guardamos: nome, celular, serviço, bairro, a descrição que você escrever, as fotos de trabalhos que você enviar e as avaliações que você fizer. Nada além disso.'),
       gap,
-      const Text('O que aparece para os outros: nome, serviço, bairro, descrição e o botão de WhatsApp. O endereço completo nunca é mostrado.'),
+      const Text('O que aparece para os outros: nome, serviço, bairro, descrição, fotos de trabalhos, avaliações e o botão de WhatsApp. O endereço completo nunca é mostrado. Se você avaliar alguém, aparece só a nota, o comentário e o primeiro nome (se você quiser informar).'),
       gap,
       const Text('Como usamos: só para ligar quem oferece serviço a quem precisa. Não vendemos seus dados.'),
       gap,

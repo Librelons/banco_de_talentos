@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../config.dart';
+import '../widgets/photo_manager.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -117,7 +118,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
       gap,
       FilledButton(onPressed: _save, child: const Text('Salvar perfil')),
       if (_msg != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(_msg!)),
-      const SizedBox(height: 12),
+      const SizedBox(height: 24),
+      // A foto aponta para o perfil, então só aparece depois do perfil salvo.
+      if (_status != null)
+        const PhotoManager()
+      else
+        const Text('Salve seu perfil para poder adicionar fotos dos seus trabalhos.'),
+      const SizedBox(height: 24),
       OutlinedButton(
         style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
         onPressed: () => supa.auth.signOut(),

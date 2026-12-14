@@ -73,7 +73,7 @@ class _ShellState extends State<Shell> {
   Widget build(BuildContext context) {
     final logged = supa.auth.currentSession != null;
     final pages = <Widget>[
-      const SearchScreen(),
+      SearchScreen(logged: logged, goToLogin: () => setState(() => _tab = 2)),
       JobsScreen(logged: logged, goToLogin: () => setState(() => _tab = 2)),
       logged ? const ProfileScreen() : const LoginScreen(),
       PrivacyScreen(logged: logged),
