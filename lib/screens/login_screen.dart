@@ -57,7 +57,7 @@ class _LoginScreenState extends State<LoginScreen> {
     if (m.contains('not confirmed')) return 'Confirme seu e-mail pelo link que enviamos.';
     if (m.contains('rate limit')) return 'Muitas tentativas. Espere um pouco e tente de novo.';
     if (m.contains('password')) return 'Senha inválida. Use pelo menos 6 caracteres.';
-    return 'Erro: $msg';;
+    return 'Erro: $msg';
   }
 
   @override
